@@ -8,7 +8,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from .check import FAULTS, PROGRAMS, combinations, faults, folder, one_tank, search, simulate
+from .check import FAULTS, PROGRAMS, combinations, faults, folder, one_tank, search, simulate, with_own_network_1
 from .ladder import Program, load
 from .plc import Plc
 from .st import export
@@ -100,6 +100,7 @@ def results(args: argparse.Namespace) -> None:
         "combinations": [{**asdict(c), "verdict": c.verdict} for c in cases],
         "own_full_mark_ignored": sum(c.full2 and c.pump_2025 for c in cases),
         "faults_half_an_hour": runs,
+        "tank_1_loses_more_and_network_1_is_right": asdict(simulate(with_own_network_1(), {"demand": (0.25, 0.10)})[0]),
         "search": searches(),
         "minute_of_the_film": {
             k: simulate(load(folder() / f"{f}.lad"), stuck, 200)[1][::20] for k, f in PROGRAMS.items()

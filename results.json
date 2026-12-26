@@ -1,0 +1,1769 @@
+{
+ "combinations": [
+  {
+   "half1": false,
+   "full1": false,
+   "half2": false,
+   "full2": false,
+   "possible": true,
+   "wanted": "run",
+   "pump_2025": true,
+   "pump_2026": true,
+   "alarm_2026": false,
+   "verdict": "right"
+  },
+  {
+   "half1": false,
+   "full1": false,
+   "half2": false,
+   "full2": true,
+   "possible": false,
+   "wanted": "stop",
+   "pump_2025": true,
+   "pump_2026": false,
+   "alarm_2026": true,
+   "verdict": "overflows"
+  },
+  {
+   "half1": false,
+   "full1": false,
+   "half2": true,
+   "full2": false,
+   "possible": true,
+   "wanted": "either",
+   "pump_2025": true,
+   "pump_2026": true,
+   "alarm_2026": false,
+   "verdict": "right"
+  },
+  {
+   "half1": false,
+   "full1": false,
+   "half2": true,
+   "full2": true,
+   "possible": true,
+   "wanted": "stop",
+   "pump_2025": true,
+   "pump_2026": false,
+   "alarm_2026": false,
+   "verdict": "overflows"
+  },
+  {
+   "half1": false,
+   "full1": true,
+   "half2": false,
+   "full2": false,
+   "possible": false,
+   "wanted": "run",
+   "pump_2025": true,
+   "pump_2026": true,
+   "alarm_2026": true,
+   "verdict": "right"
+  },
+  {
+   "half1": false,
+   "full1": true,
+   "half2": false,
+   "full2": true,
+   "possible": false,
+   "wanted": "stop",
+   "pump_2025": true,
+   "pump_2026": false,
+   "alarm_2026": true,
+   "verdict": "overflows"
+  },
+  {
+   "half1": false,
+   "full1": true,
+   "half2": true,
+   "full2": false,
+   "possible": false,
+   "wanted": "either",
+   "pump_2025": false,
+   "pump_2026": true,
+   "alarm_2026": true,
+   "verdict": "right"
+  },
+  {
+   "half1": false,
+   "full1": true,
+   "half2": true,
+   "full2": true,
+   "possible": false,
+   "wanted": "stop",
+   "pump_2025": false,
+   "pump_2026": false,
+   "alarm_2026": true,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": false,
+   "half2": false,
+   "full2": false,
+   "possible": true,
+   "wanted": "run",
+   "pump_2025": true,
+   "pump_2026": true,
+   "alarm_2026": false,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": false,
+   "half2": false,
+   "full2": true,
+   "possible": false,
+   "wanted": "stop",
+   "pump_2025": false,
+   "pump_2026": false,
+   "alarm_2026": true,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": false,
+   "half2": true,
+   "full2": false,
+   "possible": true,
+   "wanted": "either",
+   "pump_2025": true,
+   "pump_2026": true,
+   "alarm_2026": false,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": false,
+   "half2": true,
+   "full2": true,
+   "possible": true,
+   "wanted": "stop",
+   "pump_2025": true,
+   "pump_2026": false,
+   "alarm_2026": false,
+   "verdict": "overflows"
+  },
+  {
+   "half1": true,
+   "full1": true,
+   "half2": false,
+   "full2": false,
+   "possible": true,
+   "wanted": "run",
+   "pump_2025": true,
+   "pump_2026": true,
+   "alarm_2026": false,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": true,
+   "half2": false,
+   "full2": true,
+   "possible": false,
+   "wanted": "stop",
+   "pump_2025": false,
+   "pump_2026": false,
+   "alarm_2026": true,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": true,
+   "half2": true,
+   "full2": false,
+   "possible": true,
+   "wanted": "either",
+   "pump_2025": false,
+   "pump_2026": true,
+   "alarm_2026": false,
+   "verdict": "right"
+  },
+  {
+   "half1": true,
+   "full1": true,
+   "half2": true,
+   "full2": true,
+   "possible": true,
+   "wanted": "stop",
+   "pump_2025": false,
+   "pump_2026": false,
+   "alarm_2026": false,
+   "verdict": "right"
+  }
+ ],
+ "own_full_mark_ignored": 4,
+ "faults_half_an_hour": [
+  {
+   "fault": "nothing is broken, both tanks lose water equally fast",
+   "program": "2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, both tanks lose water equally fast",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, both tanks lose water equally fast",
+   "program": "2026",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    72.0,
+    72.0
+   ],
+   "dry": 0.0,
+   "starts": 16,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, tank 1 loses more than tank 2",
+   "program": "2025",
+   "highest": [
+    66.7,
+    100.0
+   ],
+   "overflow": [
+    null,
+    111.2
+   ],
+   "spilled": [
+    0.0,
+    1520.0
+   ],
+   "final": [
+    50.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 4113,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, tank 1 loses more than tank 2",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5946,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, tank 1 loses more than tank 2",
+   "program": "2026",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    57.7,
+    75.9
+   ],
+   "dry": 0.0,
+   "starts": 17,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, tank 2 loses more than tank 1",
+   "program": "2025",
+   "highest": [
+    100.0,
+    66.7
+   ],
+   "overflow": [
+    111.2,
+    null
+   ],
+   "spilled": [
+    1520.0,
+    0.0
+   ],
+   "final": [
+    100.0,
+    50.0
+   ],
+   "dry": 0.0,
+   "starts": 4113,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, tank 2 loses more than tank 1",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5946,
+   "lamp": null
+  },
+  {
+   "fault": "nothing is broken, tank 2 loses more than tank 1",
+   "program": "2026",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    75.9,
+    57.7
+   ],
+   "dry": 0.0,
+   "starts": 17,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa1 always says no",
+   "program": "2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa1 always says no",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa1 always says no",
+   "program": "2026",
+   "highest": [
+    68.0,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    72.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": 80.0
+  },
+  {
+   "fault": "Polowa1 always says yes",
+   "program": "2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa1 always says yes",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa1 always says yes",
+   "program": "2026",
+   "highest": [
+    0.0,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    72.0
+   ],
+   "dry": 0.0,
+   "starts": 8,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny1 always says no",
+   "program": "2025",
+   "highest": [
+    80.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    50.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 2260,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny1 always says no",
+   "program": "two contacts",
+   "highest": [
+    100.0,
+    80.1
+   ],
+   "overflow": [
+    117.7,
+    null
+   ],
+   "spilled": [
+    1430.0,
+    0.0
+   ],
+   "final": [
+    100.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny1 always says no",
+   "program": "2026",
+   "highest": [
+    88.3,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    72.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": 103.9
+  },
+  {
+   "fault": "Pelny1 always says yes",
+   "program": "2025",
+   "highest": [
+    100.0,
+    50.1
+   ],
+   "overflow": [
+    117.7,
+    null
+   ],
+   "spilled": [
+    1430.0,
+    0.0
+   ],
+   "final": [
+    100.0,
+    50.0
+   ],
+   "dry": 0.0,
+   "starts": 2613,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny1 always says yes",
+   "program": "two contacts",
+   "highest": [
+    50.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny1 always says yes",
+   "program": "2026",
+   "highest": [
+    0.0,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    72.0
+   ],
+   "dry": 0.0,
+   "starts": 8,
+   "lamp": 1.0
+  },
+  {
+   "fault": "Polowa2 always says no",
+   "program": "2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa2 always says no",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa2 always says no",
+   "program": "2026",
+   "highest": [
+    80.1,
+    68.0
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    72.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": 80.0
+  },
+  {
+   "fault": "Polowa2 always says yes",
+   "program": "2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa2 always says yes",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "Polowa2 always says yes",
+   "program": "2026",
+   "highest": [
+    80.1,
+    0.0
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    72.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 8,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny2 always says no",
+   "program": "2025",
+   "highest": [
+    100.0,
+    80.1
+   ],
+   "overflow": [
+    117.7,
+    null
+   ],
+   "spilled": [
+    1430.0,
+    0.0
+   ],
+   "final": [
+    100.0,
+    50.0
+   ],
+   "dry": 0.0,
+   "starts": 2260,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny2 always says no",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    80.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny2 always says no",
+   "program": "2026",
+   "highest": [
+    80.1,
+    88.3
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    72.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": 103.9
+  },
+  {
+   "fault": "Pelny2 always says yes",
+   "program": "2025",
+   "highest": [
+    50.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    50.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 2613,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny2 always says yes",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    50.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "Pelny2 always says yes",
+   "program": "2026",
+   "highest": [
+    80.1,
+    0.0
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    72.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 8,
+   "lamp": 1.0
+  },
+  {
+   "fault": "pump 1 does not start",
+   "program": "2025",
+   "highest": [
+    0.0,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    0.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 2,
+   "lamp": null
+  },
+  {
+   "fault": "pump 1 does not start",
+   "program": "two contacts",
+   "highest": [
+    0.0,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "pump 1 does not start",
+   "program": "2026",
+   "highest": [
+    0.0,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    72.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": 80.0
+  },
+  {
+   "fault": "pump 2 does not start",
+   "program": "2025",
+   "highest": [
+    100.0,
+    0.0
+   ],
+   "overflow": [
+    117.7,
+    null
+   ],
+   "spilled": [
+    1430.0,
+    0.0
+   ],
+   "final": [
+    100.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 2,
+   "lamp": null
+  },
+  {
+   "fault": "pump 2 does not start",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    0.0
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "pump 2 does not start",
+   "program": "2026",
+   "highest": [
+    80.1,
+    0.0
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    72.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": 80.0
+  },
+  {
+   "fault": "the source runs empty",
+   "program": "2025",
+   "highest": [
+    25.5,
+    25.5
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    0.0
+   ],
+   "dry": 3540.0,
+   "starts": 2,
+   "lamp": null
+  },
+  {
+   "fault": "the source runs empty",
+   "program": "two contacts",
+   "highest": [
+    25.5,
+    25.5
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    0.0
+   ],
+   "dry": 3540.0,
+   "starts": 2,
+   "lamp": null
+  },
+  {
+   "fault": "the source runs empty",
+   "program": "2026",
+   "highest": [
+    25.5,
+    25.5
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    0.0
+   ],
+   "dry": 0.0,
+   "starts": 2,
+   "lamp": 30.0
+  },
+  {
+   "fault": "the source runs empty, its sensor says yes",
+   "program": "2025",
+   "highest": [
+    25.5,
+    25.5
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    0.0
+   ],
+   "dry": 3540.0,
+   "starts": 2,
+   "lamp": null
+  },
+  {
+   "fault": "the source runs empty, its sensor says yes",
+   "program": "two contacts",
+   "highest": [
+    25.5,
+    25.5
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    0.0
+   ],
+   "dry": 3540.0,
+   "starts": 2,
+   "lamp": null
+  },
+  {
+   "fault": "the source runs empty, its sensor says yes",
+   "program": "2026",
+   "highest": [
+    25.5,
+    25.5
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    0.0,
+    0.0
+   ],
+   "dry": 100.0,
+   "starts": 2,
+   "lamp": 80.0
+  },
+  {
+   "fault": "power cut of the controller",
+   "program": "2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "power cut of the controller",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": 5118,
+   "lamp": null
+  },
+  {
+   "fault": "power cut of the controller",
+   "program": "2026",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    73.2,
+    73.2
+   ],
+   "dry": 0.0,
+   "starts": 18,
+   "lamp": null
+  },
+  {
+   "fault": "contactor of pump 2 does not open",
+   "program": "2025",
+   "highest": [
+    80.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    50.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 2261,
+   "lamp": null
+  },
+  {
+   "fault": "contactor of pump 2 does not open",
+   "program": "two contacts",
+   "highest": [
+    80.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    80.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 2560,
+   "lamp": null
+  },
+  {
+   "fault": "contactor of pump 2 does not open",
+   "program": "2026",
+   "highest": [
+    80.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    117.7
+   ],
+   "spilled": [
+    0.0,
+    1430.0
+   ],
+   "final": [
+    72.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": 9,
+   "lamp": null
+  }
+ ],
+ "tank_1_loses_more_and_network_1_is_right": {
+  "fault": "",
+  "program": "two_tanks_2025",
+  "highest": [
+   80.1,
+   100.0
+  ],
+  "overflow": [
+   null,
+   133.5
+  ],
+  "spilled": [
+   0.0,
+   250.0
+  ],
+  "final": [
+   80.0,
+   100.0
+  ],
+  "dry": 0.0,
+  "starts": 8468,
+  "lamp": null
+ },
+ "search": [
+  {
+   "program": "2025",
+   "liar": "none",
+   "states": 596,
+   "steps": 2353,
+   "highest": 101.0,
+   "overflow_after": 101
+  },
+  {
+   "program": "two contacts",
+   "liar": "none",
+   "states": 651,
+   "steps": 2604,
+   "highest": 80.75,
+   "overflow_after": null
+  },
+  {
+   "program": "two contacts",
+   "liar": "Polowa2",
+   "states": 874,
+   "steps": 6897,
+   "highest": 101.0,
+   "overflow_after": 101
+  },
+  {
+   "program": "two contacts",
+   "liar": "Pelny2",
+   "states": 1391,
+   "steps": 11001,
+   "highest": 101.0,
+   "overflow_after": 101
+  },
+  {
+   "program": "2026",
+   "liar": "none",
+   "states": 2727,
+   "steps": 21816,
+   "highest": 80.75,
+   "overflow_after": null
+  },
+  {
+   "program": "2026",
+   "liar": "Polowa2",
+   "states": 29340,
+   "steps": 469440,
+   "highest": 80.75,
+   "overflow_after": null
+  },
+  {
+   "program": "2026",
+   "liar": "Pelny2",
+   "states": 29290,
+   "steps": 468640,
+   "highest": 95.75,
+   "overflow_after": null
+  },
+  {
+   "program": "2026",
+   "liar": "Zrodlo",
+   "states": 28110,
+   "steps": 449760,
+   "highest": 80.75,
+   "overflow_after": null
+  }
+ ],
+ "minute_of_the_film": {
+  "2025": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    20.0,
+    17.015000000000086,
+    17.015000000000086,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    34.015000000000256,
+    34.015000000000256,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    60.0,
+    51.01500000000043,
+    51.01500000000043,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    80.0,
+    68.01500000000026,
+    68.01500000000026,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    100.0,
+    79.21499999999934,
+    85.014999999999,
+    false,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    120.0,
+    76.21499999999922,
+    100.0,
+    false,
+    true,
+    false,
+    0.0,
+    2.0149999999977553
+   ],
+   [
+    140.0,
+    73.21499999999911,
+    100.0,
+    false,
+    true,
+    false,
+    0.0,
+    19.014999999996505
+   ],
+   [
+    160.0,
+    70.214999999999,
+    100.0,
+    false,
+    true,
+    false,
+    0.0,
+    36.014999999995254
+   ],
+   [
+    180.0,
+    67.21499999999888,
+    100.0,
+    false,
+    true,
+    false,
+    0.0,
+    53.014999999994004
+   ]
+  ],
+  "two contacts": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    20.0,
+    17.015000000000086,
+    17.015000000000086,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    34.015000000000256,
+    34.015000000000256,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    60.0,
+    51.01500000000043,
+    51.01500000000043,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    80.0,
+    68.01500000000026,
+    68.01500000000026,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    100.0,
+    85.014999999999,
+    80.01499999999929,
+    true,
+    false,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    120.0,
+    100.0,
+    80.014999999999,
+    true,
+    false,
+    false,
+    2.0149999999977553,
+    0.0
+   ],
+   [
+    140.0,
+    100.0,
+    80.01499999999872,
+    true,
+    false,
+    false,
+    19.014999999996505,
+    0.0
+   ],
+   [
+    160.0,
+    100.0,
+    80.01499999999844,
+    true,
+    false,
+    false,
+    36.014999999995254,
+    0.0
+   ],
+   [
+    180.0,
+    100.0,
+    80.01499999999815,
+    true,
+    false,
+    false,
+    53.014999999994004,
+    0.0
+   ]
+  ],
+  "2026": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    20.0,
+    17.015000000000086,
+    17.015000000000086,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    34.015000000000256,
+    34.015000000000256,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    60.0,
+    51.01500000000043,
+    51.01500000000043,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    80.0,
+    68.01500000000026,
+    68.01500000000026,
+    true,
+    true,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    100.0,
+    85.014999999999,
+    79.21499999999934,
+    true,
+    false,
+    false,
+    0.0,
+    0.0
+   ],
+   [
+    120.0,
+    85.91499999999867,
+    76.21499999999922,
+    false,
+    false,
+    true,
+    0.0,
+    0.0
+   ],
+   [
+    140.0,
+    82.91499999999856,
+    73.21499999999911,
+    false,
+    false,
+    true,
+    0.0,
+    0.0
+   ],
+   [
+    160.0,
+    79.91499999999844,
+    70.214999999999,
+    false,
+    false,
+    true,
+    0.0,
+    0.0
+   ],
+   [
+    180.0,
+    76.91499999999833,
+    67.21499999999888,
+    false,
+    false,
+    true,
+    0.0,
+    0.0
+   ]
+  ]
+ }
+}

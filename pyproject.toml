@@ -28,6 +28,8 @@ target-version = "py311"
 extend-exclude = ["tools/style"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+[tool.ruff.lint.isort]
+known-third-party = ["okna", "ostre", "scene", "wykres"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

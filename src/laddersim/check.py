@@ -171,6 +171,13 @@ def faults(seconds: int = 1800) -> list[Result]:
     ]
 
 
+def with_own_network_1() -> Program:
+    """Network 2 of 2025 next to a network 1 without any mistake, in case the missing one was right."""
+    text = (folder() / "two_tanks_2025.lad").read_text(encoding="utf-8")
+    network_1 = "OUTPUT Zbiornik1 %Q0.0\nNETWORK 1:\n|--[/Pelny1 ]--( Zbiornik1 )--|\nNETWORK 2:"
+    return parse(text.replace("NETWORK 2:", network_1))
+
+
 # 3. every state
 # ------------------------------------------------------------------------------------------------------------
 @dataclass(frozen=True)

@@ -1,11 +1,12 @@
 """The programs of 2025 as they stand on the pictures, and the new one."""
 
+import re
 from itertools import product
 
 import pytest
 
 from laddersim import Plc, load
-from laddersim.check import combinations, folder, one_tank, search, simulate
+from laddersim.check import combinations, folder, one_tank, search, simulate, with_own_network_1
 from laddersim.plant import BRIM, DEMAND, FULL, HALF, PUMP
 
 
@@ -68,6 +69,11 @@ def test_2025_overflows_with_working_sensors_and_is_right_when_both_tanks_fill_t
     assert equal.overflow == (None, None) and equal.highest[1] < FULL + 0.2
 
 
+def test_2025_overflows_even_if_the_missing_network_1_was_right():
+    r, _ = simulate(with_own_network_1(), {"demand": (0.25, 0.10)}, 300)
+    assert r.overflow[0] is None and 130 < r.overflow[1] < 137
+
+
 @pytest.mark.parametrize("liar", ["Polowa1", "Pelny1", "Polowa2", "Pelny2", "Zrodlo"])
 @pytest.mark.parametrize("says", [False, True])
 @pytest.mark.parametrize("demand", [(0.0, 0.0), (0.25, 0.0), (0.1, 0.25)])
@@ -107,3 +113,11 @@ def test_search_finds_the_overflow_and_proves_the_new_program_with_working_senso
 def test_search_through_all_states_with_a_full_sensor_that_says_anything():
     r = search(one_tank(program("two_tanks_2026")), "Pelny2")
     assert r.overflow_after is None and r.highest < BRIM and r.states > 20_000
+
+
+def test_the_two_tanks_have_the_same_networks_and_share_only_source_and_button():
+    """So the search through all states has to look at one tank only."""
+    nets = {n.number: "\n".join(n.lines) for n in program("two_tanks_2026").networks}
+    for number in (2, 3, 4, 5):
+        assert nets[number + 4] == re.sub(r"1(?=[ \]])", "2", nets[number])
+        assert not re.search(r"(Polowa|Pelny|Nalewanie|Alarm)1", nets[number + 4])
