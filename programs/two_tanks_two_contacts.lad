@@ -1,0 +1,20 @@
+# The program of 2025 with two contacts changed in every network: each pump now looks at the full mark of its own tank.
+PROGRAM two_tanks_two_contacts
+INPUT  Polowa1    %I1.0 half mark of tank 1
+INPUT  Pelny1     %I1.1 full mark of tank 1
+INPUT  Polowa2    %I1.2 half mark of tank 2
+INPUT  Pelny2     %I1.3 full mark of tank 2
+OUTPUT Zbiornik1  %Q0.0 pump of tank 1
+OUTPUT Zbiornik2  %Q0.1 pump of tank 2
+
+NETWORK 1:
+|--[ Polowa1 ]--[ Polowa2 ]--[/Pelny1 ]--+--( Zbiornik1 )--|
+|--[/Polowa1 ]--[ Polowa2 ]--[/Pelny1 ]--+
+|--[/Polowa2 ]--[ Polowa1 ]--[/Pelny1 ]--+
+|--[/Polowa2 ]--[/Polowa1 ]--------------+
+
+NETWORK 2:
+|--[ Polowa2 ]--[ Polowa1 ]--[/Pelny2 ]--+--( Zbiornik2 )--|
+|--[/Polowa2 ]--[ Polowa1 ]--[/Pelny2 ]--+
+|--[/Polowa1 ]--[ Polowa2 ]--[/Pelny2 ]--+
+|--[/Polowa1 ]--[/Polowa2 ]--------------+
