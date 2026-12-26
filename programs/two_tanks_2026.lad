@@ -1,0 +1,61 @@
+# Two tanks, written in December 2026. The four sensors and the two pumps keep the addresses of 2025.
+# New: a sensor in the source of the water, a button that clears the alarms, two lamps.
+# A pump starts only below the half mark. Whatever stops it, it does not start again above that mark.
+PROGRAM two_tanks_2026
+INPUT  Polowa1      %I1.0 half mark of tank 1
+INPUT  Pelny1       %I1.1 full mark of tank 1
+INPUT  Polowa2      %I1.2 half mark of tank 2
+INPUT  Pelny2       %I1.3 full mark of tank 2
+INPUT  Zrodlo       %I1.4 there is water in the source
+INPUT  Kasuj        %I1.5 button: clear the alarms
+OUTPUT Zbiornik1    %Q0.0 pump of tank 1
+OUTPUT Zbiornik2    %Q0.1 pump of tank 2
+OUTPUT Awaria       %Q0.2 lamp: alarm
+OUTPUT BrakWody     %Q0.3 lamp: the source is empty
+MEMORY Nalewanie1   %M0.0 tank 1 is being filled
+MEMORY Nalewanie2   %M0.1 tank 2 is being filled
+MEMORY Alarm1       %M1.0 RETAIN fault at tank 1, stays after a power cut
+MEMORY Alarm2       %M1.1 RETAIN fault at tank 2, stays after a power cut
+
+NETWORK 1: clear the alarms
+|--[ Kasuj ]--+--(R Alarm1 )--|
+|             +--(R Alarm2 )--|
+
+NETWORK 2: tank 1: start below the half mark
+|--[/Polowa1 ]--[/Pelny1 ]--[ Zrodlo ]--[/Alarm1 ]--(S Nalewanie1 )--|
+
+NETWORK 3: tank 1: half not reached in time, full not reached in time, full without half
+|--[ Nalewanie1 ]--[/Polowa1 ]--[TON T_dol1 80s ]-----+--(S Alarm1 )--|
+|--[ Nalewanie1 ]--[ Polowa1 ]--[TON T_gora1 45s ]----+
+|--[ Pelny1 ]------[/Polowa1 ]--[TON T_czujniki1 1s ]-+
+
+NETWORK 4: tank 1: end of filling
+|--[ Pelny1 ]--+--(R Nalewanie1 )--|
+|--[/Zrodlo ]--+
+|--[ Alarm1 ]--+
+
+NETWORK 5: tank 1: the pump looks at the full mark once more
+|--[ Nalewanie1 ]--[/Pelny1 ]--[ Zrodlo ]--[/Alarm1 ]--( Zbiornik1 )--|
+
+NETWORK 6: tank 2: start below the half mark
+|--[/Polowa2 ]--[/Pelny2 ]--[ Zrodlo ]--[/Alarm2 ]--(S Nalewanie2 )--|
+
+NETWORK 7: tank 2: half not reached in time, full not reached in time, full without half
+|--[ Nalewanie2 ]--[/Polowa2 ]--[TON T_dol2 80s ]-----+--(S Alarm2 )--|
+|--[ Nalewanie2 ]--[ Polowa2 ]--[TON T_gora2 45s ]----+
+|--[ Pelny2 ]------[/Polowa2 ]--[TON T_czujniki2 1s ]-+
+
+NETWORK 8: tank 2: end of filling
+|--[ Pelny2 ]--+--(R Nalewanie2 )--|
+|--[/Zrodlo ]--+
+|--[ Alarm2 ]--+
+
+NETWORK 9: tank 2: the pump looks at the full mark once more
+|--[ Nalewanie2 ]--[/Pelny2 ]--[ Zrodlo ]--[/Alarm2 ]--( Zbiornik2 )--|
+
+NETWORK 10: lamps
+|--[ Alarm1 ]--+--( Awaria )--|
+|--[ Alarm2 ]--+
+
+NETWORK 11:
+|--[/Zrodlo ]--( BrakWody )--|
