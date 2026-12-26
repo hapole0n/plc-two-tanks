@@ -36,7 +36,7 @@ Cztery czujniki dają 16 kombinacji. Tak zachowuje się pompa 2 w programie z 20
 
 W 4 z 8 kombinacji, w których zbiornik 2 zgłasza "pełny", jego pompa pracuje. Dwie z tych czterech mogą się zdarzyć przy sprawnych czujnikach.
 
-W pozostałych 12 stary program ma rację. Zawsze napełnia zbiornik, w którym jest mniej niż połowa. Gdy oba zbiorniki tracą wodę równie szybko, są pełne w tej samej chwili i obie pompy się zatrzymują. Bez wciśniętego przycisku lampka pompy 2 świeci, a przy czterech wciśniętych gaśnie, czyli tak, jak powinna. Błąd widać dopiero wtedy, gdy wciśnięte są Polowa2 i Pelny2, a Pelny1 nie. Sprawozdanie nie podaje, które kombinacje sprawdziliśmy.
+W pozostałych 12 stary program ma rację. Zawsze napełnia zbiornik, w którym jest mniej niż połowa. Gdy oba zbiorniki tracą wodę równie szybko, są pełne w tej samej chwili i obie pompy się zatrzymują. Bez wciśniętego przycisku lampka pompy 2 świeci, a przy czterech wciśniętych gaśnie, czyli tak, jak powinna. Wśród kombinacji możliwych przy sprawnych czujnikach błąd widać dopiero wtedy, gdy wciśnięte są Polowa2 i Pelny2, a Pelny1 nie. Sprawozdanie nie podaje, które kombinacje sprawdziliśmy.
 
 ## Błąd
 
@@ -63,7 +63,7 @@ Nowy program ma wadę. Gdy nie ufa czujnikom, zatrzymuje pompę i zbiornik opró
 [two_tanks_2026.lad](programs/two_tanks_2026.lad) zachowuje adresy czterech czujników i dwóch pomp. Dochodzą czujnik wody w źródle, przycisk i dwie lampki.
 
 - Pompa rusza tylko poniżej połowy. Cokolwiek ją zatrzyma, powyżej połowy nie ruszy ponownie. W ciągu pół godziny, w której zbiornik 1 traci więcej wody, obie pompy razem startują 17 razy, a w starym programie 4113 razy, bo tam poziom stoi przy czujniku i czujnik ciągle się przełącza.
-- Nalewanie ma dwa limity czasu: 80 s do połowy i 45 s od połowy do pełna. W jeden z nich trafia pompa, która nie ruszyła, pompa bez wody i niedziałający czujnik.
+- Nalewanie ma dwa limity czasu: 80 s do połowy i 45 s od połowy do pełna. W jeden z nich trafia pompa, która nie ruszyła, pompa bez wody i czujnik zacięty na 0.
 - "Pełny" bez "połowy" przez sekundę to alarm.
 - Brak wody w źródle zatrzymuje obie pompy w tym samym cyklu.
 - Alarm przetrwa zanik zasilania. Kasuje go tylko przycisk.

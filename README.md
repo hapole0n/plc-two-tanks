@@ -36,7 +36,7 @@ Four sensors give 16 combinations. This is pump 2 in the program of 2025:
 
 In 4 of the 8 combinations in which tank 2 reports "full", its pump runs. Two of the four can happen with working sensors.
 
-The old program is right in the other 12. It always fills a tank that is below half. When both tanks lose water equally fast, they are full in the same moment and both pumps stop. With no button pressed the lamp of pump 2 is on, with all four pressed it is off, as it should be. The mistake shows only when Polowa2 and Pelny2 are pressed and Pelny1 is not. The report does not say which combinations we tried.
+The old program is right in the other 12. It always fills a tank that is below half. When both tanks lose water equally fast, they are full in the same moment and both pumps stop. With no button pressed the lamp of pump 2 is on, with all four pressed it is off, as it should be. Among the combinations that working sensors can give, the mistake shows only when Polowa2 and Pelny2 are pressed and Pelny1 is not. The report does not say which combinations we tried.
 
 ## The mistake
 
@@ -63,7 +63,7 @@ The new program has a disadvantage. When it does not trust its sensors, it stops
 [two_tanks_2026.lad](programs/two_tanks_2026.lad) keeps the addresses of the four sensors and the two pumps. It adds a sensor in the source, a button and two lamps.
 
 - A pump starts only below the half mark. Whatever stops it, it does not start again above that mark. In half an hour in which tank 1 loses more water, the two pumps together start 17 times, in the old program 4113 times, because there the level sits at a mark and the sensor switches all the time.
-- Filling has two time limits: 80 s to reach half and 45 s from half to full. A pump that does not start, a dry pump and a dead sensor all end in one of them.
+- Filling has two time limits: 80 s to reach half and 45 s from half to full. A pump that does not start, a dry pump and a sensor stuck at 0 all end in one of them.
 - "Full" without "half" for one second is an alarm.
 - No water in the source stops both pumps in the same scan.
 - The alarm survives a power cut. Only the button clears it.
