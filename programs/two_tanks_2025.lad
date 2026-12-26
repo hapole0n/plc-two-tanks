@@ -1,0 +1,14 @@
+# Typed from the screenshot of 17 March 2025 (docs/screens/network2_2025-03-17.png).
+# The report shows only network 2, the one for the second pump. Network 1 is not on any picture.
+PROGRAM two_tanks_2025
+INPUT  Polowa1    %I1.0 half mark of tank 1
+INPUT  Pelny1     %I1.1 full mark of tank 1
+INPUT  Polowa2    %I1.2 half mark of tank 2
+INPUT  Pelny2     %I1.3 full mark of tank 2
+OUTPUT Zbiornik2  %Q0.1 pump of tank 2
+
+NETWORK 2:
+|--[ Polowa2 ]--[ Polowa1 ]--[/Pelny1 ]--+--( Zbiornik2 )--|
+|--[/Polowa2 ]--[ Polowa1 ]--[/Pelny2 ]--+
+|--[/Polowa1 ]--[ Polowa2 ]--[/Pelny1 ]--+
+|--[/Polowa1 ]--[/Polowa2 ]--------------+

@@ -1,0 +1,21 @@
+# Network 2 as in two_tanks_2025.lad. Network 1 is an ASSUMPTION: the same drawing with the tanks exchanged.
+# It is needed to run both tanks. Nothing that is said about pump 2 in the table of all combinations depends on it.
+PROGRAM two_tanks_2025_mirrored
+INPUT  Polowa1    %I1.0 half mark of tank 1
+INPUT  Pelny1     %I1.1 full mark of tank 1
+INPUT  Polowa2    %I1.2 half mark of tank 2
+INPUT  Pelny2     %I1.3 full mark of tank 2
+OUTPUT Zbiornik1  %Q0.0 pump of tank 1
+OUTPUT Zbiornik2  %Q0.1 pump of tank 2
+
+NETWORK 1: assumed
+|--[ Polowa1 ]--[ Polowa2 ]--[/Pelny2 ]--+--( Zbiornik1 )--|
+|--[/Polowa1 ]--[ Polowa2 ]--[/Pelny1 ]--+
+|--[/Polowa2 ]--[ Polowa1 ]--[/Pelny2 ]--+
+|--[/Polowa2 ]--[/Polowa1 ]--------------+
+
+NETWORK 2: from the report
+|--[ Polowa2 ]--[ Polowa1 ]--[/Pelny1 ]--+--( Zbiornik2 )--|
+|--[/Polowa2 ]--[ Polowa1 ]--[/Pelny2 ]--+
+|--[/Polowa1 ]--[ Polowa2 ]--[/Pelny1 ]--+
+|--[/Polowa1 ]--[/Polowa2 ]--------------+
