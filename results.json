@@ -215,8 +215,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, both tanks lose water equally fast",
@@ -238,8 +241,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, both tanks lose water equally fast",
@@ -261,8 +267,11 @@
     72.0
    ],
    "dry": 0.0,
-   "starts": 16,
-   "lamp": null
+   "starts": [
+    8,
+    8
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, tank 1 loses more than tank 2",
@@ -284,8 +293,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 4113,
-   "lamp": null
+   "starts": [
+    4112,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, tank 1 loses more than tank 2",
@@ -307,8 +319,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5946,
-   "lamp": null
+   "starts": [
+    4234,
+    1712
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, tank 1 loses more than tank 2",
@@ -330,8 +345,11 @@
     75.9
    ],
    "dry": 0.0,
-   "starts": 17,
-   "lamp": null
+   "starts": [
+    11,
+    6
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, tank 2 loses more than tank 1",
@@ -353,8 +371,11 @@
     50.0
    ],
    "dry": 0.0,
-   "starts": 4113,
-   "lamp": null
+   "starts": [
+    1,
+    4112
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, tank 2 loses more than tank 1",
@@ -376,8 +397,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5946,
-   "lamp": null
+   "starts": [
+    1712,
+    4234
+   ],
+   "lamps": {}
   },
   {
    "fault": "nothing is broken, tank 2 loses more than tank 1",
@@ -399,8 +423,11 @@
     57.7
    ],
    "dry": 0.0,
-   "starts": 17,
-   "lamp": null
+   "starts": [
+    6,
+    11
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa1 always says no",
@@ -422,8 +449,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa1 always says no",
@@ -445,8 +475,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa1 always says no",
@@ -468,8 +501,13 @@
     72.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": 80.0
+   "starts": [
+    1,
+    8
+   ],
+   "lamps": {
+    "Awaria": 80.0
+   }
   },
   {
    "fault": "Polowa1 always says yes",
@@ -491,8 +529,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa1 always says yes",
@@ -514,8 +555,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa1 always says yes",
@@ -537,8 +581,13 @@
     72.0
    ],
    "dry": 0.0,
-   "starts": 8,
-   "lamp": null
+   "starts": [
+    0,
+    8
+   ],
+   "lamps": {
+    "Sprawdz": 330.0
+   }
   },
   {
    "fault": "Pelny1 always says no",
@@ -560,8 +609,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 2260,
-   "lamp": null
+   "starts": [
+    2259,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny1 always says no",
@@ -583,8 +635,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    1,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny1 always says no",
@@ -606,8 +661,13 @@
     72.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": 103.9
+   "starts": [
+    1,
+    8
+   ],
+   "lamps": {
+    "Awaria": 103.9
+   }
   },
   {
    "fault": "Pelny1 always says yes",
@@ -629,8 +689,11 @@
     50.0
    ],
    "dry": 0.0,
-   "starts": 2613,
-   "lamp": null
+   "starts": [
+    1,
+    2612
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny1 always says yes",
@@ -652,8 +715,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    1,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny1 always says yes",
@@ -675,8 +741,13 @@
     72.0
    ],
    "dry": 0.0,
-   "starts": 8,
-   "lamp": 1.0
+   "starts": [
+    0,
+    8
+   ],
+   "lamps": {
+    "Awaria": 1.0
+   }
   },
   {
    "fault": "Polowa2 always says no",
@@ -698,8 +769,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa2 always says no",
@@ -721,8 +795,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa2 always says no",
@@ -744,8 +821,13 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": 80.0
+   "starts": [
+    8,
+    1
+   ],
+   "lamps": {
+    "Awaria": 80.0
+   }
   },
   {
    "fault": "Polowa2 always says yes",
@@ -767,8 +849,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa2 always says yes",
@@ -790,8 +875,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "Polowa2 always says yes",
@@ -813,8 +901,13 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 8,
-   "lamp": null
+   "starts": [
+    8,
+    0
+   ],
+   "lamps": {
+    "Sprawdz": 330.0
+   }
   },
   {
    "fault": "Pelny2 always says no",
@@ -836,8 +929,11 @@
     50.0
    ],
    "dry": 0.0,
-   "starts": 2260,
-   "lamp": null
+   "starts": [
+    1,
+    2259
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny2 always says no",
@@ -859,8 +955,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    2559,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny2 always says no",
@@ -882,8 +981,13 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": 103.9
+   "starts": [
+    8,
+    1
+   ],
+   "lamps": {
+    "Awaria": 103.9
+   }
   },
   {
    "fault": "Pelny2 always says yes",
@@ -905,8 +1009,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 2613,
-   "lamp": null
+   "starts": [
+    2612,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny2 always says yes",
@@ -928,8 +1035,11 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    2559,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "Pelny2 always says yes",
@@ -951,8 +1061,13 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 8,
-   "lamp": 1.0
+   "starts": [
+    8,
+    0
+   ],
+   "lamps": {
+    "Awaria": 1.0
+   }
   },
   {
    "fault": "pump 1 does not start",
@@ -974,8 +1089,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 2,
-   "lamp": null
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "pump 1 does not start",
@@ -997,8 +1115,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    1,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "pump 1 does not start",
@@ -1020,8 +1141,13 @@
     72.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": 80.0
+   "starts": [
+    1,
+    8
+   ],
+   "lamps": {
+    "Awaria": 80.0
+   }
   },
   {
    "fault": "pump 2 does not start",
@@ -1043,8 +1169,11 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 2,
-   "lamp": null
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "pump 2 does not start",
@@ -1066,8 +1195,11 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    2559,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "pump 2 does not start",
@@ -1089,8 +1221,13 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": 80.0
+   "starts": [
+    8,
+    1
+   ],
+   "lamps": {
+    "Awaria": 80.0
+   }
   },
   {
    "fault": "the source runs empty",
@@ -1112,8 +1249,11 @@
     0.0
    ],
    "dry": 3540.0,
-   "starts": 2,
-   "lamp": null
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "the source runs empty",
@@ -1135,8 +1275,11 @@
     0.0
    ],
    "dry": 3540.0,
-   "starts": 2,
-   "lamp": null
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "the source runs empty",
@@ -1158,8 +1301,13 @@
     0.0
    ],
    "dry": 0.0,
-   "starts": 2,
-   "lamp": 30.0
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {
+    "BrakWody": 30.0
+   }
   },
   {
    "fault": "the source runs empty, its sensor says yes",
@@ -1181,8 +1329,11 @@
     0.0
    ],
    "dry": 3540.0,
-   "starts": 2,
-   "lamp": null
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "the source runs empty, its sensor says yes",
@@ -1204,8 +1355,11 @@
     0.0
    ],
    "dry": 3540.0,
-   "starts": 2,
-   "lamp": null
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "the source runs empty, its sensor says yes",
@@ -1227,8 +1381,13 @@
     0.0
    ],
    "dry": 100.0,
-   "starts": 2,
-   "lamp": 80.0
+   "starts": [
+    1,
+    1
+   ],
+   "lamps": {
+    "Awaria": 80.0
+   }
   },
   {
    "fault": "power cut of the controller",
@@ -1250,8 +1409,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "power cut of the controller",
@@ -1273,8 +1435,11 @@
     80.0
    ],
    "dry": 0.0,
-   "starts": 5118,
-   "lamp": null
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
   },
   {
    "fault": "power cut of the controller",
@@ -1296,8 +1461,11 @@
     73.2
    ],
    "dry": 0.0,
-   "starts": 18,
-   "lamp": null
+   "starts": [
+    9,
+    9
+   ],
+   "lamps": {}
   },
   {
    "fault": "contactor of pump 2 does not open",
@@ -1319,8 +1487,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 2261,
-   "lamp": null
+   "starts": [
+    2259,
+    2
+   ],
+   "lamps": {}
   },
   {
    "fault": "contactor of pump 2 does not open",
@@ -1342,8 +1513,11 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 2560,
-   "lamp": null
+   "starts": [
+    2559,
+    1
+   ],
+   "lamps": {}
   },
   {
    "fault": "contactor of pump 2 does not open",
@@ -1365,33 +1539,111 @@
     100.0
    ],
    "dry": 0.0,
-   "starts": 9,
-   "lamp": null
+   "starts": [
+    8,
+    1
+   ],
+   "lamps": {}
   }
  ],
- "tank_1_loses_more_and_network_1_is_right": {
-  "fault": "",
-  "program": "two_tanks_2025",
-  "highest": [
-   80.1,
-   100.0
-  ],
-  "overflow": [
-   null,
-   133.5
-  ],
-  "spilled": [
-   0.0,
-   250.0
-  ],
-  "final": [
-   80.0,
-   100.0
-  ],
-  "dry": 0.0,
-  "starts": 8468,
-  "lamp": null
- },
+ "network_1_without_a_mistake": [
+  {
+   "fault": "nothing is broken, both tanks lose water equally fast",
+   "program": "two_tanks_2025",
+   "highest": [
+    80.1,
+    80.1
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    80.0
+   ],
+   "dry": 0.0,
+   "starts": [
+    2559,
+    2559
+   ],
+   "lamps": {}
+  },
+  {
+   "fault": "nothing is broken, tank 1 loses more than tank 2",
+   "program": "two_tanks_2025",
+   "highest": [
+    80.1,
+    100.0
+   ],
+   "overflow": [
+    null,
+    133.5
+   ],
+   "spilled": [
+    0.0,
+    250.0
+   ],
+   "final": [
+    80.0,
+    100.0
+   ],
+   "dry": 0.0,
+   "starts": [
+    4234,
+    4234
+   ],
+   "lamps": {}
+  },
+  {
+   "fault": "nothing is broken, tank 2 loses more than tank 1",
+   "program": "two_tanks_2025",
+   "highest": [
+    80.1,
+    66.7
+   ],
+   "overflow": [
+    null,
+    null
+   ],
+   "spilled": [
+    0.0,
+    0.0
+   ],
+   "final": [
+    80.0,
+    50.0
+   ],
+   "dry": 0.0,
+   "starts": [
+    1712,
+    3312
+   ],
+   "lamps": {}
+  }
+ ],
+ "half_sensor_sticks_in_a_full_tank": [
+  {
+   "outflow": 0.1,
+   "level_when_the_lamp_comes_on": 47.0
+  },
+  {
+   "outflow": 0.15,
+   "level_when_the_lamp_comes_on": 30.5
+  },
+  {
+   "outflow": 0.2,
+   "level_when_the_lamp_comes_on": 14.0
+  },
+  {
+   "outflow": 0.25,
+   "level_when_the_lamp_comes_on": 0.0
+  }
+ ],
  "search": [
   {
    "program": "2025",
