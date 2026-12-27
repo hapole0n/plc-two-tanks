@@ -1,12 +1,22 @@
 """The programs of 2025 as they stand on the pictures, and the new one."""
 
+import random
 import re
 from itertools import product
 
 import pytest
 
-from laddersim import Plc, load
-from laddersim.check import combinations, folder, one_tank, search, simulate, with_own_network_1
+from laddersim import Plc, load, parse
+from laddersim.check import (
+    FAULTS,
+    combinations,
+    folder,
+    level_when_asked_to_look,
+    one_tank,
+    search,
+    simulate,
+    with_own_network_1,
+)
 from laddersim.plant import BRIM, DEMAND, FULL, HALF, PUMP
 
 
@@ -85,21 +95,64 @@ def test_2026_never_overflows_with_one_stuck_sensor(liar, says, demand):
 def test_2026_reports_a_pump_that_does_not_start_and_limits_the_dry_run():
     dead, _ = simulate(program("two_tanks_2026"), {"dead": {1}}, 200)
     dry, _ = simulate(program("two_tanks_2026"), {"empty": 30, "lies": {"Zrodlo": True}}, 300)
-    assert dead.lamp == 80.0 and dead.highest[0] >= FULL
-    assert dry.lamp == 80.0 and 2 * 45 < dry.dry <= 2 * 51
+    assert dead.lamps == {"Awaria": 80.0} and dead.highest[0] >= FULL
+    assert dry.lamps == {"Awaria": 80.0} and 2 * 45 < dry.dry <= 2 * 51
 
 
-def test_2026_a_dead_half_sensor_leaves_the_tank_empty_without_an_alarm():
-    """A known limit, kept as a test so that nobody forgets it."""
-    r, _ = simulate(program("two_tanks_2026"), {"lies": {"Polowa2": True}}, 600)
-    assert r.highest[1] == 0 and r.lamp is None
+def test_starts_of_every_pump_when_both_tanks_lose_water_equally_fast():
+    """Half of the starts of 2025 belong to pump 2, the network from the report, also next to a correct network 1."""
+    old, _ = simulate(program("two_tanks_2025_mirrored"), {}, 1800)
+    correct, _ = simulate(with_own_network_1(), {}, 1800)
+    new, _ = simulate(program("two_tanks_2026"), {}, 1800)
+    assert old.starts == (2559, 2559) and correct.starts[1] == 2559 and new.starts == (8, 8)
+
+
+def test_2026_asks_to_look_only_when_a_half_sensor_is_stuck_at_1():
+    """The tank still runs empty. The lamp comes on in these two situations and in no other of the 17."""
+    asked = {name: simulate(program("two_tanks_2026"), setup)[0] for name, setup in FAULTS}
+    stuck = {name: r for name, r in asked.items() if "Sprawdz" in r.lamps}
+    assert list(stuck) == ["Polowa1 always says yes", "Polowa2 always says yes"]
+    assert all(r.lamps == {"Sprawdz": 330.0} and 0 in r.highest for r in stuck.values())
+
+
+@pytest.mark.parametrize("outflow, left", [(0.10, 47), (0.15, 30.5), (0.20, 14), (0.25, 0)])
+def test_water_left_when_the_half_sensor_sticks_in_a_full_tank(outflow, left):
+    assert level_when_asked_to_look(outflow) == pytest.approx(left, abs=0.2)
+
+
+def test_nothing_reads_the_waiting_lamp_so_the_search_may_leave_it_out():
+    *others, waiting = program("two_tanks_2026").networks
+    names = {e.name for e in waiting.elements if e.kind in ("TON", "COIL")}
+    assert names == {"T_czeka1", "T_czeka2", "Sprawdz"}
+    assert not any(e.name in names for n in others for e in n.elements)
+
+
+def test_the_pumps_are_the_same_with_and_without_the_waiting_lamp():
+    text = (folder() / "two_tanks_2026.lad").read_text(encoding="utf-8")
+    whole, without = Plc(parse(text)), Plc(parse(text[: text.index("NETWORK 12")]))
+    rng, inputs, lit = random.Random(7), dict.fromkeys(whole.inputs, False), 0
+    for _ in range(6000):
+        for name in inputs:
+            if rng.random() < 0.01:
+                inputs[name] = not inputs[name]
+        dt = rng.choice((100, 1000, 10_000))
+        a, b = whole.scan(inputs, dt), without.scan(inputs, dt)
+        lit += a.pop("Sprawdz")
+        b.pop("Sprawdz")
+        assert a == b
+    assert lit > 100
 
 
 def test_times_fit_the_tank():
-    """The 45 s and 80 s of the program are longer than an honest filling and shorter than the way to the brim."""
+    """The 45 s and 80 s are longer than a normal filling, the 45 s shorter than the way to the brim.
+
+    The 330 s are longer than the slowest use of the water in the 17 situations.
+    """
     slowest = PUMP - DEMAND
     assert (FULL - HALF) / slowest < 45 < (BRIM - HALF) / PUMP
     assert HALF / slowest < 80
+    use = min(d for _, setup in FAULTS for d in setup.get("demand", (0.15, 0.15)))
+    assert use == 0.10 and (FULL - HALF) / use < 330
 
 
 def test_search_finds_the_overflow_and_proves_the_new_program_with_working_sensors():

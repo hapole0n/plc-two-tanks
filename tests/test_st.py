@@ -33,6 +33,17 @@ def compare(ladder: Plc, st: StProgram, seed: int, scans: int = 4000) -> int:
     return changes
 
 
+def stand_still(ladder: Plc, st: StProgram) -> None:
+    """Inputs that do not change for 400 s, because the random runs hardly ever reach the 330 s of the waiting lamp."""
+    for half in ("Polowa1", "Polowa2"):
+        lamp = []
+        for _ in range(400):
+            out = ladder.scan({"Zrodlo": True, half: True}, 1000)
+            assert st.scan({"Zrodlo": True, half: True}, 1000) == out
+            lamp.append(out["Sprawdz"])
+        assert lamp == [False] * 330 + [True] * 70
+
+
 @pytest.mark.parametrize("path", PROGRAMS, ids=lambda p: p.stem)
 def test_exported_file_is_current_and_behaves_the_same(path):
     text = (ROOT / "st" / "exported" / f"{path.stem}.st").read_text(encoding="utf-8")
@@ -46,11 +57,20 @@ def test_separate_version_of_the_new_program_behaves_the_same(seed):
     assert compare(Plc(load(ROOT / "programs" / "two_tanks_2026.lad")), st, seed) > 100
 
 
-def test_a_changed_time_is_noticed():
-    text = (ROOT / "st" / "two_tanks_2026.st").read_text(encoding="utf-8").replace("T#45s", "T#46s")
+@pytest.mark.parametrize("file", ["two_tanks_2026.st", "exported/two_tanks_2026.st"])
+def test_waiting_lamp_in_both_structured_texts(file):
+    text = (ROOT / "st" / file).read_text(encoding="utf-8")
+    stand_still(Plc(load(ROOT / "programs" / "two_tanks_2026.lad")), StProgram(text))
+
+
+@pytest.mark.parametrize("old, new", [("T#45s", "T#46s"), ("T#330s", "T#331s")])
+def test_a_changed_time_is_noticed(old, new):
+    text = (ROOT / "st" / "two_tanks_2026.st").read_text(encoding="utf-8").replace(old, new)
+    ladder = load(ROOT / "programs" / "two_tanks_2026.lad")
     with pytest.raises(AssertionError):
+        stand_still(Plc(ladder), StProgram(text))
         for seed in range(5):
-            compare(Plc(load(ROOT / "programs" / "two_tanks_2026.lad")), StProgram(text), seed)
+            compare(Plc(ladder), StProgram(text), seed)
 
 
 def test_timers_and_counters_in_the_export():

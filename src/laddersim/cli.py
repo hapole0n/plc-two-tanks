@@ -5,10 +5,21 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
-from .check import FAULTS, PROGRAMS, combinations, faults, folder, one_tank, search, simulate, with_own_network_1
+from .check import (
+    FAULTS,
+    PROGRAMS,
+    combinations,
+    faults,
+    folder,
+    level_when_asked_to_look,
+    one_tank,
+    search,
+    simulate,
+    with_own_network_1,
+)
 from .ladder import Program, load
 from .plc import Plc
 from .st import export
@@ -50,11 +61,11 @@ def print_faults(args: argparse.Namespace) -> None:
             print(f"\n{r.fault}")
             last = r.fault
         spill = [f"tank {i + 1} overflows after {t:.0f} s" for i, t in enumerate(r.overflow) if t is not None]
-        lamp = "no lamp" if r.lamp is None else f"lamp after {r.lamp:.0f} s"
+        lamp = ", ".join(f"{name} after {t:.0f} s" for name, t in r.lamps.items()) or "no lamp"
         print(
             f"  {r.program:12} highest {r.highest[0]:5.1f} {r.highest[1]:5.1f}  end "
             f"{r.final[0]:5.1f} {r.final[1]:5.1f}  "
-            f"starts {r.starts:5d}  dry {r.dry:6.1f} s  {lamp}  {', '.join(spill)}"
+            f"starts {r.starts[0]:4d} {r.starts[1]:4d}  dry {r.dry:6.1f} s  {lamp}  {', '.join(spill)}"
         )
 
 
@@ -100,7 +111,13 @@ def results(args: argparse.Namespace) -> None:
         "combinations": [{**asdict(c), "verdict": c.verdict} for c in cases],
         "own_full_mark_ignored": sum(c.full2 and c.pump_2025 for c in cases),
         "faults_half_an_hour": runs,
-        "tank_1_loses_more_and_network_1_is_right": asdict(simulate(with_own_network_1(), {"demand": (0.25, 0.10)})[0]),
+        "network_1_without_a_mistake": [
+            asdict(replace(simulate(with_own_network_1(), setup)[0], fault=name)) for name, setup in FAULTS[:3]
+        ],
+        "half_sensor_sticks_in_a_full_tank": [
+            {"outflow": d, "level_when_the_lamp_comes_on": level_when_asked_to_look(d)}
+            for d in (0.10, 0.15, 0.20, 0.25)
+        ],
         "search": searches(),
         "minute_of_the_film": {
             k: simulate(load(folder() / f"{f}.lad"), stuck, 200)[1][::20] for k, f in PROGRAMS.items()

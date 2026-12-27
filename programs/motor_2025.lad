@@ -1,4 +1,4 @@
-# Typed from the picture of the screen, laboratory of 3 March 2025 (coursework/2025-03-03_motor_network.jpg).
+# Copied from the picture of the screen, laboratory of 3 March 2025 (coursework/2025-03-03_motor_network.jpg).
 # The contact Tag_2 is selected with the mouse on the picture. It is read as a normally open contact.
 PROGRAM motor_2025
 INPUT  start  %I1.0

@@ -71,7 +71,7 @@ def table() -> None:
             x = next(x for x in runs if x.fault == name and x.program == label)
             over = [i + 1 for i in (0, 1) if x.overflow[i] is not None]
             empty = [i + 1 for i in (0, 1) if x.final[i] == 0]
-            lamp = "" if x.lamp is None else f", lamp {x.lamp:.0f} s"
+            lamp = f", lamp {min(x.lamps.values()):.0f} s" if x.lamps else ""
             if over:
                 text, color = f"tank {over[0]} overflows", RED
             elif x.dry > 1000:

@@ -13,6 +13,7 @@ VAR
     Zbiornik2  AT %Q0.1 : BOOL;
     Awaria     AT %Q0.2 : BOOL;  (* lamp: alarm *)
     BrakWody   AT %Q0.3 : BOOL;  (* lamp: the source is empty *)
+    Sprawdz    AT %Q0.4 : BOOL;  (* lamp: no filling for a long time, look at the half sensor *)
     Nalewanie1 AT %M0.0 : BOOL;  (* tank 1 is being filled *)
     Nalewanie2 AT %M0.1 : BOOL;
 END_VAR
@@ -21,8 +22,8 @@ VAR RETAIN
     Alarm2     AT %M1.1 : BOOL;
 END_VAR
 VAR
-    T_dol1 : TON;  T_gora1 : TON;  T_czujniki1 : TON;
-    T_dol2 : TON;  T_gora2 : TON;  T_czujniki2 : TON;
+    T_dol1 : TON;  T_gora1 : TON;  T_czujniki1 : TON;  T_czeka1 : TON;
+    T_dol2 : TON;  T_gora2 : TON;  T_czujniki2 : TON;  T_czeka2 : TON;
 END_VAR
 
 IF Kasuj THEN
@@ -58,5 +59,10 @@ Zbiornik2 := Nalewanie2;
 
 Awaria := Alarm1 OR Alarm2;
 BrakWody := NOT Zrodlo;
+
+(* between the marks for longer than the slowest normal use of the water *)
+T_czeka1(IN := Polowa1 AND NOT (Pelny1 OR Nalewanie1), PT := T#330s);
+T_czeka2(IN := Polowa2 AND NOT (Pelny2 OR Nalewanie2), PT := T#330s);
+Sprawdz := T_czeka1.Q OR T_czeka2.Q;
 
 END_PROGRAM

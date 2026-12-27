@@ -89,10 +89,11 @@ class Result:
     spilled: tuple[float, float]  # percent of a tank
     final: tuple[float, float]  # percent, level at the end
     dry: float  # seconds in which a pump ran without water
-    starts: int  # of both pumps
-    lamp: float | None  # second in which a lamp reported something
+    starts: tuple[int, int]  # of pump 1 and pump 2
+    lamps: dict[str, float]  # lamp -> second in which it came on for the first time
 
 
+LAMPS = ("Awaria", "BrakWody", "Sprawdz")
 ALL_RIGHT = "nothing is broken"
 # demand: outflow of the tanks, lies: what a sensor says instead of the truth, dead and welded: pumps (0 or 1),
 # empty: second at which the source runs empty, cut: second of a power cut of the controller
@@ -123,8 +124,8 @@ def simulate(program: Program, setup: dict, seconds: int = 1800, dt: int = 100) 
         welded=set(setup.get("welded", ())),
         lies=dict(setup.get("lies", {})),
     )
-    plc, trace, starts, before = Plc(program), [], 0, (False, False)
-    highest, overflow, lamp = [0.0, 0.0], [None, None], None
+    plc, trace, before = Plc(program), [], (False, False)
+    highest, overflow, starts, lamps = [0.0, 0.0], [None, None], [0, 0], {}
     for k in range(seconds * 1000 // dt):
         now = k * dt / 1000
         if now == setup.get("empty"):
@@ -133,10 +134,12 @@ def simulate(program: Program, setup: dict, seconds: int = 1800, dt: int = 100) 
             plc.power_cycle()
         out = plc.scan(tanks.sensors(), dt)
         pumps = (out["Zbiornik1"], out["Zbiornik2"])
-        starts += sum(b and not a for a, b in zip(before, pumps, strict=True))
+        for i in (0, 1):
+            starts[i] += pumps[i] and not before[i]
         before = pumps
-        if lamp is None and (out.get("Awaria") or out.get("BrakWody")):
-            lamp = now
+        for name in LAMPS:
+            if out.get(name):
+                lamps.setdefault(name, now)
         if k % (1000 // dt) == 0:
             trace.append((now, *tanks.level, *pumps, out.get("Awaria", False), *tanks.spilled))
         tanks.step(out, dt / 1000)
@@ -156,8 +159,8 @@ def simulate(program: Program, setup: dict, seconds: int = 1800, dt: int = 100) 
         spilled=two(tanks.spilled),
         final=two(tanks.level),
         dry=round(sum(tanks.dry), 1),
-        starts=starts,
-        lamp=lamp,
+        starts=(starts[0], starts[1]),
+        lamps=lamps,
     )
     return result, trace
 
@@ -178,6 +181,15 @@ def with_own_network_1() -> Program:
     return parse(text.replace("NETWORK 2:", network_1))
 
 
+def level_when_asked_to_look(demand: float) -> float:
+    """The half sensor of tank 2 sticks at 1 in a full tank. How much water is left when the lamp Sprawdz comes on?"""
+    plc = Plc(load(folder() / "two_tanks_2026.lad"))
+    tanks = Tanks(demand=(0.0, demand), lies={"Polowa2": lambda t: t * (PUMP - demand) >= HALF})
+    while not plc.scan(tanks.sensors(), 100)["Sprawdz"]:
+        tanks.step({name: plc.bits[name] for name in ("Zbiornik1", "Zbiornik2")}, 0.1)
+    return round(tanks.level[1], 1)
+
+
 # 3. every state
 # ------------------------------------------------------------------------------------------------------------
 @dataclass(frozen=True)
@@ -193,8 +205,7 @@ def search(program: Program, liar: str | None, tank: int = 2, limit: int = 2_000
     """All states that the controller and one tank can reach, whatever the sensor `liar` says from second to second.
 
     In every second the outflow is 0 or the largest one, the button that clears the alarms is pressed or not, and the
-    liar says
-    yes or no. The other tank may be full or empty in every second. One step is one scan of one second.
+    liar says yes or no. The other tank may be full or empty in every second. One step is one scan of one second.
     """
     plc, unit = Plc(program), PUMP / 4  # levels are counted in quarters of a percent
     half, full, brim, up, down = (round(x / unit) for x in (HALF, FULL, BRIM, PUMP, DEMAND))
@@ -230,9 +241,12 @@ def search(program: Program, liar: str | None, tank: int = 2, limit: int = 2_000
 
 
 def one_tank(program: Program) -> Program:
-    """The program of 2026 without the networks of tank 1, so that the search has to go through one tank only."""
+    """The program of 2026 without the networks of tank 1 and without the lamp for waiting, which no pump reads.
+
+    So the search has to go through one tank only.
+    """
     text = [f"{t.kind} {t.name} {t.address} {'RETAIN' if t.retain else ''}" for t in program.tags.values()]
     for n in program.networks:
-        if not n.title.startswith("tank 1"):
+        if not n.title.startswith(("tank 1", "waiting")):
             text += [f"NETWORK {n.number}: {n.title}", *n.lines]
     return parse("\n".join(text))

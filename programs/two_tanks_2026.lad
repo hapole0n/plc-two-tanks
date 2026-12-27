@@ -1,5 +1,5 @@
 # Two tanks, written in December 2026. The four sensors and the two pumps keep the addresses of 2025.
-# New: a sensor in the source of the water, a button that clears the alarms, two lamps.
+# New: a sensor in the source of the water, a button that clears the alarms, three lamps.
 # A pump starts only below the half mark. Whatever stops it, it does not start again above that mark.
 PROGRAM two_tanks_2026
 INPUT  Polowa1      %I1.0 half mark of tank 1
@@ -12,6 +12,7 @@ OUTPUT Zbiornik1    %Q0.0 pump of tank 1
 OUTPUT Zbiornik2    %Q0.1 pump of tank 2
 OUTPUT Awaria       %Q0.2 lamp: alarm
 OUTPUT BrakWody     %Q0.3 lamp: the source is empty
+OUTPUT Sprawdz      %Q0.4 lamp: no filling for a long time, look at the half sensor
 MEMORY Nalewanie1   %M0.0 tank 1 is being filled
 MEMORY Nalewanie2   %M0.1 tank 2 is being filled
 MEMORY Alarm1       %M1.0 RETAIN fault at tank 1, stays after a power cut
@@ -59,3 +60,7 @@ NETWORK 10: lamps
 
 NETWORK 11:
 |--[/Zrodlo ]--( BrakWody )--|
+
+NETWORK 12: waiting between the marks for longer than the slowest normal use of the water
+|--[ Polowa1 ]--[/Pelny1 ]--[/Nalewanie1 ]--[TON T_czeka1 330s ]--+--( Sprawdz )--|
+|--[ Polowa2 ]--[/Pelny2 ]--[/Nalewanie2 ]--[TON T_czeka2 330s ]--+
