@@ -52,7 +52,7 @@ W sprawozdaniu jest tylko ta sieć. Plik z oboma zbiornikami mówi wprost, że j
 
 Każdy przebieg zaczyna się od dwóch pustych zbiorników. Zmiana dwóch styków naprawia normalną pracę, ale czujnik pełnego poziomu zacięty na 0 nadal kończy się przelewem.
 
-Nowy program ma wadę. Gdy nie ufa czujnikom, zatrzymuje pompę i zbiornik opróżnia się, dopóki ktoś nie przyjdzie. Przy zaciętym czujniku połowy stary program utrzymuje wodę w obu zbiornikach, a nowy nie. Jeżeli czujnik połowy zatnie się na 1, pompa w ogóle nie rusza, a po 330 s lampka prosi, żeby ktoś obejrzał czujnik. Gdy zatnie się przy pełnym zbiorniku, w tej chwili zostaje jeszcze 47 % wody przy odpływie 0,10 % na sekundę i 30,5 % przy 0,15. Przy największym odpływie, czyli 0,25, zbiornik jest już pusty.
+Nowy program ma wadę. Gdy nie ufa czujnikom, zatrzymuje pompę i zbiornik opróżnia się, dopóki ktoś nie przyjdzie. Przy zaciętym czujniku połowy stary program utrzymuje wodę w obu zbiornikach, a nowy nie. Jeżeli czujnik połowy zatnie się na 1, pompa w ogóle nie rusza, a po 330 s lampka prosi, żeby ktoś obejrzał czujnik. Gdy zatnie się przy pełnym zbiorniku, poziom wynosi w tej chwili jeszcze 47 % przy odpływie 0,10 % na sekundę i 30,5 % przy 0,15. Przy największym odpływie, czyli 0,25, zbiornik jest już pusty.
 
 ![Poziomy w czasie dla obu programów, przy sprawnych czujnikach i przy jednym zaciętym](docs/assets/levels.png)
 

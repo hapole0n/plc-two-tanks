@@ -52,7 +52,7 @@ The report shows only this network. The file with both tanks says that its netwo
 
 Every run starts with two empty tanks. The two changed contacts repair normal work, but a full sensor that is stuck at 0 still floods the tank.
 
-The new program has a disadvantage. When it does not trust its sensors, it stops, and the tank runs empty until somebody comes. With a stuck half sensor the old program keeps water in both tanks and the new one does not. If the half sensor is stuck at 1, the pump does not start at all, and a lamp asks somebody to look at the sensor after 330 s. When the sensor sticks in a full tank, 47 % of the water is left at that moment with an outflow of 0.10 % in a second and 30.5 % with 0.15. With 0.25, the largest outflow, the tank is just empty.
+The new program has a disadvantage. When it does not trust its sensors, it stops, and the tank runs empty until somebody comes. With a stuck half sensor the old program keeps water in both tanks and the new one does not. If the half sensor is stuck at 1, the pump does not start at all, and a lamp asks somebody to look at the sensor after 330 s. When the sensor sticks in a full tank, the level at that moment is still 47 % with an outflow of 0.10 % in a second and 30.5 % with 0.15. With 0.25, the largest outflow, the tank is already empty.
 
 ![Levels over time for both programs, with working sensors and with a stuck one](docs/assets/levels.png)
 
