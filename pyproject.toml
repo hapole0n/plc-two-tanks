@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laddersim"
+version = "1.0.0"
+description = "Ladder logic as plain text, a simulated scan cycle and two water tanks with sensors that lie"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff>=0.6"]
+pictures = ["numpy>=2.0", "pillow>=10", "matplotlib>=3.8"]
+
+[project.scripts]
+laddersim = "laddersim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tools/style"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+[tool.ruff.lint.isort]
+known-third-party = ["okna", "ostre", "scene", "wykres"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

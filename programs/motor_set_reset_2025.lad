@@ -1,0 +1,9 @@
+# Copied from the picture of the screen, laboratory of 3 March 2025 (docs/screens/motor_set_reset_2025-03-03.png).
+PROGRAM motor_set_reset_2025
+INPUT  start  %I1.0
+INPUT  Tag_2  %I1.1
+OUTPUT Tag_7  %Q1.0 motor
+
+NETWORK 1:
+|--[ start ]--(R Tag_7 )--|
+|--[ Tag_2 ]--(S Tag_7 )--|
