@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0, December 2026
+## 1.0.0, January 2027
 - Ladder diagrams as plain text: contacts, coils, set and reset, TON, TOF, CTU, the scan cycle, retained tags.
 - The programs of March 2025, copied from the pictures in the reports.
 - All 16 combinations of the sensors, 17 situations with faults, a search through all states.
