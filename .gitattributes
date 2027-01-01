@@ -5,3 +5,4 @@ coursework/** -text
 *.webp binary
 *.gif binary
 *.ttf binary
+*.st linguist-detectable=false
